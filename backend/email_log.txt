@@ -1,0 +1,20 @@
+
+[2025-12-08 01:40:42.319998]
+To: test@example.com
+Subject: CloudNotes: Note Created
+Body: Your note 'My First Note' has been saved successfully!
+
+Created at: 2025-12-08T01:40:42.228610
+
+- CloudNotes Team
+----------------------------------------------------------------------
+
+[2025-12-08 01:42:04.263680]
+To: test@example.com
+Subject: CloudNotes: Note Created
+Body: Your note 'Test Note' has been saved successfully!
+
+Created at: 2025-12-08T01:42:04.251272
+
+- CloudNotes Team
+----------------------------------------------------------------------
