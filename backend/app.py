@@ -32,7 +32,6 @@ try:
 except Exception as e:
     print(f"❌ Error initializing AWS clients: {e}")
 
-# Check if SES is available (AWS Academy might restrict this)
 SES_AVAILABLE = False
 try:
     ses_client = boto3.client('ses', region_name=AWS_REGION)
@@ -49,7 +48,7 @@ def send_email(recipient, subject, body):
     if SES_AVAILABLE:
         try:
             response = ses_client.send_email(
-                Source=recipient,  # Must be verified in SES
+                Source=recipient, 
                 Destination={'ToAddresses': [recipient]},
                 Message={
                     'Subject': {'Data': subject},
@@ -97,7 +96,7 @@ def upload_to_s3(file_obj, filename, user_email):
             ExtraArgs={'ContentType': file_obj.content_type}
         )
         
-        # Generate presigned URL (valid for 1 hour)
+        # Generate presigned URL
         url = s3_client.generate_presigned_url(
             'get_object',
             Params={'Bucket': S3_BUCKET, 'Key': key},
@@ -190,7 +189,7 @@ def list_notes():
                 'error': 'user_email parameter is required'
             }), 400
         
-        # Scan table with filter (in production, use GSI query)
+        # Scan table with filter
         response = table.scan(
             FilterExpression='user_email = :email',
             ExpressionAttributeValues={':email': user_email}

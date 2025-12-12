@@ -1,5 +1,3 @@
-/* frontend/src/index.css - Replace all content with this */
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 * {
@@ -20,8 +18,6 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
-
-/* Tailwind-like Utility Classes */
 
 /* Layout */
 .min-h-screen { min-height: 100vh; }
@@ -270,7 +266,6 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* Responsive - hide on small screens if needed */
 @media (max-width: 768px) {
   .grid-cols-12 { grid-template-columns: 1fr; }
   .col-span-4, .col-span-8 { grid-column: span 1 / span 1; }

@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Upload, Mail, Search, Plus, Edit2, Trash2, Save, X, FileText, Image, File } from 'lucide-react';
 
-// Mock backend API (replace with actual Flask API endpoints)
 const API_BASE = 'http://localhost:5000/api';
 
 const CloudNotes = () => {
@@ -12,7 +11,6 @@ const CloudNotes = () => {
   const [userEmail, setUserEmail] = useState('user@example.com');
   const [notification, setNotification] = useState('');
 
-  // Load sample notes on mount
   useEffect(() => {
     const sampleNotes = [
       {
@@ -49,7 +47,6 @@ const CloudNotes = () => {
     if (!currentNote) return;
 
     try {
-      // In production: await fetch(`${API_BASE}/notes`, { method: 'POST', body: JSON.stringify(currentNote) })
       
       const existingIndex = notes.findIndex(n => n.id === currentNote.id);
       if (existingIndex >= 0) {
@@ -77,7 +74,6 @@ const CloudNotes = () => {
     if (!window.confirm('Delete this note?')) return;
     
     try {
-      // In production: await fetch(`${API_BASE}/notes/${noteId}`, { method: 'DELETE' })
       setNotes(notes.filter(n => n.id !== noteId));
       if (currentNote?.id === noteId) {
         setCurrentNote(null);
@@ -99,7 +95,7 @@ const CloudNotes = () => {
       name: file.name,
       size: file.size,
       type: file.type,
-      url: URL.createObjectURL(file) // In production: S3 URL
+      url: URL.createObjectURL(file)
     };
 
     setCurrentNote({
